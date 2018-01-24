@@ -10,13 +10,13 @@ Tuning trajectories requires tuning of the PID constants for the motion profile,
 1.  Configure the BobTrajectory with your best guesses for wheelbase and scale factor.
 2.  Generate a trajectory that drives the robot 5 feet straight forward and save it to the RoboRio.
 3.  Mark where the robot starts, have the robot follow the trajectory, and mark where the robot ends.
-4.  If the robot did not end 5 feet from its origin point, adjust the scale factor accordingly.  Repeat the process until the robot drives 5 feet 3 times in a row.
+4.  If the robot did not end 5 feet from its origin point, adjust the scale factor accordingly, regenerate the trajectory, and upload to the rio again.  Repeat the process until the robot drives 5 feet 3 times in a row.
 
 ## Angle
 1.  Configure the BobTrajectory with your best guesses for wheelbase and use the scale factor determined in the above steps.
 2.  Generate a trajectory that drives the robot 5 feet straight forward and ends 90 (89.99 if you get a build error when generating) degrees from where it started. save it to the RoboRio.
 3.  Mark where the robot starts, have the robot follow the trajectory, and mark where the robot ends.
-4.  If the robot did not turn 90 degrees, adjust your wheelbase accordingly.  Repeat the process until the robot turns 90 degrees 3 times in a row.
+4.  If the robot did not turn 90 degrees, adjust your wheelbase accordingly, regenerate the trajectory, and upload to the rio again.  Repeat the process until the robot turns 90 degrees 3 times in a row.
 
 ## Fine Tuning Motion Profile Constants
 1.  Configure the BobTrajectory with your wheelbase and scale factor determined in the above steps.
