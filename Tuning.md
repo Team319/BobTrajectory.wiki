@@ -3,8 +3,9 @@ Tuning trajectories requires tuning of the PID constants for the motion profile,
 # Tuning Process
 ## Motion Profile Constants
 1. Put the bot on blocks so the wheels are not touching the ground.
-2. Follow CTRE's velocity tuning algorithm in the SRX Software Reference Manual.
-3. This will get you close enough to follow the trajectories below. 
+2. Follow CTRE's velocity tuning algorithm in the [SRX Software Reference Manual](https://github.com/CrossTheRoadElec/Phoenix-Documentation/raw/master/Talon%20SRX%20Victor%20SPX%20-%20Software%20Reference%20Manual.pdf).
+3. This will get you close enough to follow the trajectories below.
+4. If you have enough space, you can perform the CTRE velocity tuning algorithm with the bot on the ground for a closer F and P.
 
 ## Distance
 1.  Configure the BobTrajectory with your best guesses for wheelbase and scale factor.
