@@ -13,7 +13,7 @@ import com.team319.trajectory.SrxTranslatorConfig;
 
 public class BobPathCreator extends AbstractBobPathCreator {
 
-    private static double robotWidthInFeet = 33.0 / 12.0;
+	private static double robotWidthInFeet = 33.0 / 12.0;
 	private static double robotLengthInFeet = 39.0 / 12.0;
 
 	// This point and points like it can be used when there are common starting locatons for the robot
@@ -22,8 +22,8 @@ public class BobPathCreator extends AbstractBobPathCreator {
 	
 	private SrxTranslatorConfig config = new SrxTranslatorConfig();
     
-    public static void main(String[] args) {
-        new BobPathCreator().generatePaths();
+	public static void main(String[] args) {
+		new BobPathCreator().generatePaths();
 	}
 	
 	private BobPathCreator() {
@@ -37,12 +37,12 @@ public class BobPathCreator extends AbstractBobPathCreator {
 		config.highGear = true;
 	}
 
-    @Override
-    protected List<BobPath> getArcs() {
+	@Override
+	protected List<BobPath> getArcs() {
 		List<BobPath> paths = new ArrayList<>();
 		paths.addAll(getConfigArcs());
 		paths.addAll(generateTeamPaths());
-        return paths;
+		return paths;
 	}
 
 	/**
@@ -51,19 +51,19 @@ public class BobPathCreator extends AbstractBobPathCreator {
 	 * @return the list of team paths to generate
 	 */
 	private List<BobPath> generateTeamPaths() {
-		 // Create a path with the name of "Example", this will generate a file named ExampleArc
-		 BobPath exampleArc = new BobPath(config, "Example");
-		 // Set the first point to the starating point, this be done with any of the addWaypoint methods
-		 // positive X is forward, positive Y is left, units are in feet and degrees
-		 exampleArc.addWaypoint(startingPoint);
-		 // Add the next point that 3 ft forward, and doesn't turn, it also has a max speed of 5 FPS, 
-		 // it will arrive at this location going 2 FPS
-		 exampleArc.addWaypointRelative(3, 0, 0, 2, 5);
-		 // Add the next point to be an additional 5 feet forward and 5 feet to the left with max speed of 2 FPS,
-		 // it  will arrive at this locaton going 0 FPS 
-		 exampleArc.addWaypointRelative(5, 5, 0, 0, 2);
+		// Create a path with the name of "Example", this will generate a file named ExampleArc
+		BobPath exampleArc = new BobPath(config, "Example");
+		// Set the first point to the starating point, this be done with any of the addWaypoint methods
+		// positive X is forward, positive Y is left, units are in feet and degrees
+		exampleArc.addWaypoint(startingPoint);
+		// Add the next point that 3 ft forward, and doesn't turn, it also has a max speed of 5 FPS, 
+		// it will arrive at this location going 2 FPS
+		exampleArc.addWaypointRelative(3, 0, 0, 2, 5);
+		// Add the next point to be an additional 5 feet forward and 5 feet to the left with max speed of 2 FPS,
+		// it  will arrive at this locaton going 0 FPS 
+		exampleArc.addWaypointRelative(5, 5, 0, 0, 2);
 		 
-		 return asList(exampleArc); // return asList(path1, path2, path3, ...);
+		return asList(exampleArc); // return asList(path1, path2, path3, ...);
 	}
 	
 	
