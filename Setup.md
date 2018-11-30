@@ -12,7 +12,7 @@ A library for Generating paths using 254's 2014 code and following them via Talo
 ```
 2. Add this line to the dependencies block: 
 ```
-    compile 'com.github.Team319:BobTrajectory:master-SNAPSHOT'
+    compile 'com.github.Team319:BobTrajectory:1.0.0'
 ```
 
 3. Create a class that extends `AbstractBobPathCreator`.
