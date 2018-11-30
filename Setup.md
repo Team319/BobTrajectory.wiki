@@ -13,7 +13,7 @@ A library for Generating paths using 254's 2014 code and following them via Talo
 
     Add this line to the dependencies block: 
 
-    `compile 'com.github.Team319:BobTrajectory:switch_to_awt-SNAPSHOT'`
+    `compile 'com.github.Team319:BobTrajectory:master-SNAPSHOT'`
 
 2. Create a class that extends `AbstractBobPathCreator`.
 4. Update `getArcs()` with any paths you need. Make sure to add the paths to that gets returned. If you do not add them to this list they will not be generated.
