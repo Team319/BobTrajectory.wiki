@@ -4,10 +4,12 @@ A library for Generating paths using 254's 2014 code and following them via Talo
 ## Setup
 1. Add the following to your `build.gradle`, This allows you to pull the dependencies needed from a github repository:
 
-```repositories {
+```
+repositories {
       jcenter()
       maven { url "https://jitpack.io" }
-   }```
+   }
+```
 
     Add this line to the dependencies block: 
 ```
