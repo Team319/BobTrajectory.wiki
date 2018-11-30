@@ -10,8 +10,7 @@ A library for Generating paths using 254's 2014 code and following them via Talo
       maven { url "https://jitpack.io" }
    }
 ```
-
-    Add this line to the dependencies block: 
+2. Add this line to the dependencies block: 
 ```
     compile 'com.github.Team319:BobTrajectory:master-SNAPSHOT'
 ```
