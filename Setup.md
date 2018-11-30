@@ -2,14 +2,13 @@
 A library for Generating paths using 254's 2014 code and following them via Talon SRX Motion Profiles
 
 ## Setup
-1. Add the following to your `build.gradle`:
+1. Add the following to your `build.gradle`, This allows you to pull the dependencies needed from a github repository:
 ```
     repositories {
         jcenter()
         maven { url "https://jitpack.io" }
     }
 ```
-    This allows you to pull the dependencies needed from a github repository.
 
     Add this line to the dependencies block: 
 ```
