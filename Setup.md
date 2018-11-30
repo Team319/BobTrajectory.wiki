@@ -16,8 +16,8 @@ A library for Generating paths using 254's 2014 code and following them via Talo
 ```
 
 3. Create a class that extends `AbstractBobPathCreator`.
-4. Update `getArcs()` with any paths you need. Make sure to add the paths to that gets returned. If you do not add them to this list they will not be generated.
-5. Add a main method to you class that looks like this:
+4. Update `getTeamArcs()` with any paths you need. Make sure to add the paths to the list that gets returned. If you do not add them to this list they will not be generated.
+5. Add a main method to your class that looks like this:
 ``` java
     public static void main(String[] args) {
         new YourClassName().generatePaths();
