@@ -192,5 +192,5 @@ Tuning trajectories requires tuning of the PID constants for the motion profile,
 3. Keep F from the CTRE tutorials above, increase P until the bot overshoots its target velocity a little, then increase D to smooth it back out.  Aim for as close to a trapezoidal velocity profile as possible.
 
 
-9. Create team paths
+# Creating your own paths
 10. Profit
