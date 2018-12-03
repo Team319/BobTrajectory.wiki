@@ -41,7 +41,7 @@ public class BobPathCreator extends AbstractBobPathCreator {
 	protected List<BobPath> getArcs() {
 		List<BobPath> paths = new ArrayList<>();
 		paths.addAll(getConfigArcs());
-		paths.addAll(generateTeamPaths());
+		paths.addAll(generateTeamArcs());
 		return paths;
 	}
 
@@ -50,7 +50,7 @@ public class BobPathCreator extends AbstractBobPathCreator {
 	 * just make sure to add the method call to the returned list in getArcs()
 	 * @return the list of team paths to generate
 	 */
-	private List<BobPath> generateTeamPaths() {
+	private List<BobPath> generateTeamArcs() {
 		// Create a path with the name of "Example", this will generate a file named ExampleArc
 		BobPath exampleArc = new BobPath(config, "Example");
 		// Set the first point to the starating point, this be done with any of the addWaypoint methods
