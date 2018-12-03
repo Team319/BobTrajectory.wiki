@@ -1,8 +1,20 @@
 # Robot Configuration
 The first thing you'll need to do before getting started with BobTrajectory is to make sure you have a running drive train. Currently BobTrajectory requires the use of two TalonSRX's with the rest of your drive train motors controllers being slaved to them. You'll also need two encoders plugged into their respective TalonsSRX's. Finally you'll need a Pigeon IMU somewhere on your CAN network.
 
+# Set up dependencies
+1. Add the following to your `build.gradle`, This allows you to pull the dependencies needed from a github repository:
 
-2. Set up dependencies
+```
+   repositories {
+      jcenter()
+      maven { url "https://jitpack.io" }
+   }
+```
+2. Add this line to the dependencies block: 
+```
+    compile 'com.github.Team319:BobTrajectory:1.0.0'
+```
+
 3. Build project
 4. Create AbstractBobPathCreator class
 5. Generate paths
