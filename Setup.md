@@ -15,7 +15,9 @@ The first thing you'll need to do before getting started with BobTrajectory is t
     compile 'com.github.Team319:BobTrajectory:1.0.0'
 ```
 
-3. Build project
+# Build project
+Run the WpiLib : Build Robot Code command in VS Code. This will download the dependencies you just added to your project. These dependencies include the support for generating your paths and also the classes needed to run those paths.
+
 4. Create AbstractBobPathCreator class
 5. Generate paths
 6. Add FollowsArc to drivetrain subsystem
