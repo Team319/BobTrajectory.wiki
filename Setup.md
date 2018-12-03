@@ -1,5 +1,14 @@
-# BobTrajectory
-A library for Generating paths using 254's 2014 code and following them via Talon SRX Motion Profiles
+1. Create Robot Project
+2. Set up dependencies
+3. Build project
+4. Create AbstractBobPathCreator class
+5. Generate paths
+6. Add FollowsArc to drivetrain subsystem
+7. Create FollowArc command and pass distance tuning arc run it and tune it
+8. Create FollowArc command and pass turning tuning arc run it and tune it
+9. Create team paths
+10. Profit
+
 
 ## Setup
 1. Add the following to your `build.gradle`, This allows you to pull the dependencies needed from a github repository:
