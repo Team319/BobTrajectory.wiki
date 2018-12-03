@@ -26,6 +26,3 @@ A library for Generating paths using 254's 2014 code and following them via Talo
 
 6. Run your class, your paths will generate and be placed in your robot code in the frc.arcs package. A GUI window will
 also appear with your paths displayed in a list of tabs.
-
-
-For more details, see the wiki: https://github.com/Team319/BobTrajectory/wiki
