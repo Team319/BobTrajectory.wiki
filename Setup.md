@@ -130,6 +130,8 @@ In this class you'll find the following:
 
 Next we are ready to generate the default paths. To do this you'll run the `main` method in the `BobPathCreator` class you just created. When you run it you will see a window pop up that displays the four default paths in tabs. Clicking on each tab will display the paths on a field image.
 
+![](https://i.imgur.com/zcWbEmu.png)
+
 If you look at your code you'll also notice a new package (`frc.arcs`) with some files in it. These files are actually your path files. If you look at them you'll see a two dimensional array with a bunch of values that describe the position, velocity, heading, timing, and heading of the path for every 10ms of the path.
 
 
