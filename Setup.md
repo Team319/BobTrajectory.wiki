@@ -135,8 +135,62 @@ Next we are ready to generate the default paths. To do this you'll run the `main
 If you look at your code you'll also notice a new package (`frc.arcs`) with some files in it. These files are actually your path files. If you look at them you'll see a two dimensional array with a bunch of values that describe the position, velocity, heading, timing, and heading of the path for every 10ms of the path.
 
 
-6. Add FollowsArc to drivetrain subsystem
-7. Create FollowArc command and pass distance tuning arc run it and tune it
-8. Create FollowArc command and pass turning tuning arc run it and tune it
+# Implement `FollowsArc`
+
+Next you will need to update your drive train subsystem to implement the `FollowsArc` interface. This will give the `FollowArc` class access to your talons and the current robot position. Update your drive train subsystem header to implement the `FollowsArc` class.
+
+``` java
+public class Drivetrain extends Subsystem implements FollowsArc {
+```
+You will then need to implement the following methods:
+
+``` java
+  @Override
+  public BobTalonSRX getLeft() {
+    return left;
+  }
+
+  @Override
+  public BobTalonSRX getRight() {
+    return right;
+  }
+
+  @Override
+  public double getDistance() {
+    return right.getPrimarySensorPosition();
+  }
+```
+
+
+# CONFIGURE DRIVETRAIN FOR ARC FOLLOWING
+
+
+# Tuning
+Tuning trajectories requires tuning of the PID constants for the motion profile, but also tuning the configuration of your trajectory.  Tuning the configuration ensures that there is a one-to-one relationship between the units in your trajectory, and what the bot does on the field.  Tuning the PID constants ensures that the bot can accurately follow the trajectories you define.
+
+## Motion Profile Constants
+1. Put the bot on blocks so the wheels are not touching the ground.
+2. Follow CTRE's velocity tuning algorithm in the [SRX Software Reference Manual](https://github.com/CrossTheRoadElec/Phoenix-Documentation/raw/master/Talon%20SRX%20Victor%20SPX%20-%20Software%20Reference%20Manual.pdf).
+3. This will get you close enough to follow the trajectories below.
+4. If you have enough space, you can perform the CTRE velocity tuning algorithm with the bot on the ground for a closer F and P.
+
+## Distance
+1.  Configure the BobTrajectory with your best guesses for wheelbase and scale factor. Scale factor will be a value close to whatever gear ratio exists between your encoders and the wheel.
+2.  Start the following command `new FollowArc(new DistanceScalingArc())`(I liked to start it as the autonomous command). The robot will drive 3' forward and stop.
+3.  Mark where the robot starts, have the robot follow the trajectory, and mark where the robot ends.
+4.  If the robot did not end 3 feet from its origin point, adjust the scale factor accordingly, regenerate the trajectory, and upload to the rio again.  Repeat the process until the robot drives 3 feet 3 times in a row.
+
+## Angle
+1. Start the following command `new FollowArc(new TurnScalingArc())`(I liked to start it as the autonomous command). The robot will drive 3' forward and 3' to the left and stop.
+2. ADD IN PID TUNING FOR THE HEADING
+3. Mark where the robot starts, have the robot follow the trajectory, and mark where the robot ends.
+4. If the robot did not turn 90 degrees, adjust your PID values accordingly.  Repeat the process until the robot turns 90 degrees 3 times in a row.
+
+## Fine Tuning Motion Profile Constants
+1. Publish the velocity of the left and right sides of the drivetrain to smartdashboard
+2. Have the robot follow the `DistanceScalingArc` trajectory, note the response in the plots on smart dashboard / shuffleboard.
+3. Keep F from the CTRE tutorials above, increase P until the bot overshoots its target velocity a little, then increase D to smooth it back out.  Aim for as close to a trapezoidal velocity profile as possible.
+
+
 9. Create team paths
 10. Profit
