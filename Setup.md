@@ -147,13 +147,13 @@ You will then need to implement the following methods:
 ``` java
   // This should return your left talon object
   @Override
-  public BobTalonSRX getLeft() {
+  public TalonSRX getLeft() {
     return left; 
   }
 
   // This should return your right talon object
   @Override
-  public BobTalonSRX getRight() {
+  public TalonSRX getRight() {
     return right; 
   }
 
