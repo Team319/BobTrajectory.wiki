@@ -145,21 +145,25 @@ public class Drivetrain extends Subsystem implements FollowsArc {
 You will then need to implement the following methods:
 
 ``` java
+  // This should return your left talon object
   @Override
   public BobTalonSRX getLeft() {
-    return left;
+    return left; 
   }
 
+  // This should return your right talon object
   @Override
   public BobTalonSRX getRight() {
-    return right;
+    return right; 
   }
 
+  // This should return the current value of your sum sensor that will be configured in a future step
   @Override
   public double getDistance() {
-    return right.getPrimarySensorPosition();
+    return right.getPrimarySensorPosition(); 
   }
   
+  // This should return the instance of your drive train
   @Override
   public Subsystem getRequiredSubsystem() {
     return this;
