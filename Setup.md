@@ -168,8 +168,53 @@ You will then need to implement the following methods:
 
 
 # CONFIGURE DRIVETRAIN FOR ARC FOLLOWING
+1. Make sure the phases or your sensors and the directions of your motors are correct. When you give each side of the drive train a positive value they should both spin in a forward direction. 
+```java
+left.setSensorPhase(false);
+right.setSensorPhase(false);
+left.setInverted(true);
+right.setInverted(false);
+```
 
+2. Setup the left talon's encoder to be it's primary sensor.
 
+```java
+left.configSelectedFeedbackSensor(FeedbackDevice.QuadEncoder, 0);
+```
+
+3. Set the left talon's polling rate to 5ms. This needs to be faster than the rate in which your profile processes trajectory points.
+
+```java
+left.setStatusFramePeriod(StatusFrame.Status_2_Feedback0, 5, 0);
+```
+
+4. Configure the right talon to look at the left talon as a remote sensor. Specifically remote sensor 0.
+
+```java
+right.configRemoteFeedbackFilter(left.getDeviceID(), RemoteSensorSource.TalonSRX_SelectedSensor, 0, 0);
+```
+
+5. Configure the right talon to look at the pigeon as a remote sensor. Specifically remote sensor 1.
+
+```java
+right.configRemoteFeedbackFilter(pigeon.getDeviceID(), RemoteSensorSource.GadgeteerPigeon_Yaw, 1, 0);
+```
+
+6. Configure the primary sensor of the right talon to be a sum sensor. This will average the two sides and tell us the position/speed of the overall robot.
+
+```java
+right.configSensorTerm(SensorTerm.Sum0, FeedbackDevice.RemoteSensor0, 0);
+right.configSensorTerm(SensorTerm.Sum1, FeedbackDevice.QuadEncoder, 0);
+right.configSelectedFeedbackSensor(FeedbackDevice.SensorSum, 0, 0);
+right.configSelectedFeedbackCoefficient(0.5, 0, 0);
+```
+
+7. Configure the secondary sensor of the right talon to be the pigeon. 
+
+```java
+right.configSelectedFeedbackSensor(FeedbackDevice.RemoteSensor1, 1, 0);
+right.configSelectedFeedbackCoefficient((3600.0 / 8192.0), 1, 0);
+```
 # Tuning
 Tuning trajectories requires tuning of the PID constants for the motion profile, but also tuning the configuration of your trajectory.  Tuning the configuration ensures that there is a one-to-one relationship between the units in your trajectory, and what the bot does on the field.  Tuning the PID constants ensures that the bot can accurately follow the trajectories you define.
 
