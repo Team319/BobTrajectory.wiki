@@ -167,7 +167,7 @@ You will then need to implement the following methods:
 ```
 
 
-# CONFIGURE DRIVETRAIN FOR ARC FOLLOWING
+# Configure drivetrain
 1. Make sure the phases or your sensors and the directions of your motors are correct. When you give each side of the drive train a positive value they should both spin in a forward direction. 
 ```java
 left.setSensorPhase(false);
