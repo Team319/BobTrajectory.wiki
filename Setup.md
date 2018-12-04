@@ -159,6 +159,11 @@ You will then need to implement the following methods:
   public double getDistance() {
     return right.getPrimarySensorPosition();
   }
+  
+  @Override
+  public Subsystem getRequiredSubsystem() {
+    return this;
+  }
 ```
 
 
