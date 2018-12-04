@@ -243,4 +243,42 @@ Tuning trajectories requires tuning of the PID constants for the motion profile,
 
 
 # Creating your own paths
-10. Profit
+The best place to create your paths will be in `generateTeamPaths()`.
+
+1. First you'll instantiate an instance of BobPath by passing in the config you set up and the name of the path. The path name will be the name of the java class appended with "Arc" when the path is generated.
+
+```java
+  BobPath exampleArc = new BobPath(config, "Example");
+```
+
+2. Next we'll add a waypoint to the path. The first waypoint will be the starting position of the path. You'll likely have several paths starting from the same place, so it can be beneficial to create a Waypoint you can reuse in multiple paths.
+
+```java
+Waypoint startingPoint = new Waypoint(robotLengthInFeet / 2.0, 45.5 / 12.0, 0, 0, 0);
+exampleArc.addWaypoint(startingPoint);
+```
+
+3. Next we'll add a waypoint that is 3 feet forward of where our robot is. We'll also set it to have a maximum velocity of 5 FPS and arrive at the point with a velocity of 2 FPS.
+
+```java
+exampleArc.addWaypointRelative(3, 0, 0, 2, 5);
+```
+
+4. We'll add the final waypoint to be an additional 5 feet down the field and 5 feet to the left of our robot. The robot will have a maximum velocity of 2 FPS and arrive at the final point at 0 FPS. It is important that your maximum velocity be greater than or equal to the final velocity of the point before, otherwise the path will not generate correctly. 
+```java
+exampleArc.addWaypointRelative(5, 5, 0, 0, 2);
+```
+
+5. Finally, make sure to add the new path to the return statement at the end of the method. If you forget this step the path will not generate.	 
+
+```java
+return asList(exampleArc); // return asList(path1, path2, path3, ...);
+```
+
+6. Run the main class and generate your new arcs.
+
+7. To run the path you'll use the FollowArc class that you used for tuning and pass in your new arc.
+
+```java
+new FollowArc(new ExampleArc());
+```
