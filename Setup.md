@@ -286,3 +286,9 @@ return asList(exampleArc); // return asList(path1, path2, path3, ...);
 ```java
 new FollowArc(new ExampleArc());
 ```
+
+If you would like your robot to drive the path backwards pass in a `true` as a third parameter into the BobPath constructor.
+
+```java
+BobPath backwardsPath = new BobPath(config, "BackwardsPath", true);
+```
