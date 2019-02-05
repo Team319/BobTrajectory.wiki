@@ -12,7 +12,7 @@ The first thing you'll need to do before getting started with BobTrajectory is t
 ```
 2. Add this line to the dependencies block: 
 ```
-    compile 'com.github.Team319:BobTrajectory:v1.0.0'
+    compile 'com.github.Team319:BobTrajectory:v1.0.1'
 ```
 
 # Build project
