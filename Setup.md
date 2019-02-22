@@ -18,7 +18,7 @@ The first thing you'll need to do before getting started with BobTrajectory is t
 # Build project
 Run the WpiLib : Build Robot Code command in VS Code. This will download the dependencies you just added to your project. These dependencies include the support for generating your paths and also the classes needed to run those paths.
 
-# Generateing your first paths
+# Generating your first paths
 Next we can generate out first paths. These will include a few tuning paths and an example path. Somewhere in your robot code create the following class:
 
 ```java
