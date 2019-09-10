@@ -63,11 +63,25 @@ Clicking Yes will delete the path
 Left clicking anywhere on the field image will add a new waypoint to the path.
 
 ![](https://i.imgur.com/IvAWCUW.png)
+![](https://i.imgur.com/7N8noLW.png)
 
 The waypoints can be moved by dragging the large center dot around on the field image. Right clicking on the large center dot will delete the waypoint from the path. Dragging the small dot on the waypoint perimeter will allow you to change the heading of the waypoint. Clicking on an existing waypoint will bring up the Waypoint Configuration popup which will allow you to edit the values for that waypoint.
 
 ![](https://i.imgur.com/vFBe5va.png)
+![](https://i.imgur.com/IQvaBgm.png)
 
 * X - Horizontal position in feet from the top left of the field image.
 * Y - Vertical position in feet from the top left of the field image.
 * Heading - The direction in degrees the robot should be facing.
+* Current Velocity - The velocity in f/s the robot should be travelling when it crosses the waypoint.
+
+# Exporting Paths
+When you close the application you will receive a confirmation window asking if you'd like to save the paths. Clicking Yes will save the current path configurations and will also export the paths to `src/main/deploy`. Each path will result in 3 files: left, center, and right.
+
+# Advanced Velocities
+By default, when you add a new waypoint the maximum velocity through that segment of the path will be set to the Robot Configuration value. Clicking on the white dot in the middle of the path segment will bring up the Path Configuration popup.
+
+![](https://i.imgur.com/8b4m47F.png)
+* Maximum Velocity - The velocity in f/s the robot should try to reach and cruise at through the path segment.
+
+The maximum and current velocities over a path can be edited independently of each other, giving you greater control over the velocity of your robot through a single path. Each path segment can be configured with a different maximum velocity which can allow you to slow down through sharp curves and speed up through long segments. If you set the maximum velocity to a value that is lower than the previous or next point's current velocity the values will be updated to match the path's maximum velocity.
