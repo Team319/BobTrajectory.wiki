@@ -34,9 +34,19 @@ When you first start up the application you will see a window like this:
 
 ![](https://i.imgur.com/DVJ1i5M.png)
 
-* Clicking the + will give you a popup to name a new path.
-* Clicking the - will delete the currently selected path.
+* Clicking the + will give you a popup to create a new path.
+* Clicking the - will give you a popup to delete the currently selected path.
 * Clicking the C will bring up the robot configuration page.
+
+## New Path Popup
+![](https://i.imgur.com/Kc7XN5s.png)
+
+Clicking OK will display a new path tab.
+
+## Delete Path Popup
+![](https://i.imgur.com/Q2BVp0e.png)
+
+Clicking Yes will delete the path
 
 ## Robot Configuration Page
 ![](https://i.imgur.com/TjcRY3z.png)
@@ -46,3 +56,18 @@ When you first start up the application you will see a window like this:
 * Wheel Base(f) - The distance between the wheels on each side of the drive train. This will be used to generate the two side paths at the correct distances.
 * Maximum Acceleration(f/s2) - The maximum acceleration you want your robot to accelerate through the paths at. This will be used globally across all paths.
 * Maximum Velocity(f/s) - The maximum velocity you want your robot to run through the paths at. This will be used globally across all paths as the default but will be changeable for each segment of each path.
+
+## Editing Waypoints
+![](https://i.imgur.com/ImMstvu.png)
+
+Left clicking anywhere on the field image will add a new waypoint to the path.
+
+![](https://i.imgur.com/IvAWCUW.png)
+
+The waypoints can be moved by dragging the large center dot around on the field image. Right clicking on the large center dot will delete the waypoint from the path. Dragging the small dot on the waypoint perimeter will allow you to change the heading of the waypoint. Clicking on an existing waypoint will bring up the Waypoint Configuration popup which will allow you to edit the values for that waypoint.
+
+![](https://i.imgur.com/vFBe5va.png)
+
+* X - Horizontal position in feet from the top left of the field image.
+* Y - Vertical position in feet from the top left of the field image.
+* Heading - The direction in degrees the robot should be facing.
