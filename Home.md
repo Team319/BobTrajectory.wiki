@@ -1,1 +1,1 @@
-A library for Generating paths using a modified version 254's 2014 code.
+A library for Generating paths using a modified version of 254's 2014 code.
