@@ -21,7 +21,7 @@ Create a class similar to below and run the main method.
 ```java
 public class BobTrajectory {
     public static void main(String... args) {
-        new PlotterFrame();
+        new BobTrajectoryApp();
     }
 }
 ```
