@@ -9,7 +9,7 @@
 ```
 2. Add this line to the dependencies block: 
 ```
-    compile 'com.github.Team319:BobTrajectory:master-SNAPSHOT'
+    compile 'com.github.Team319:BobTrajectory:v2.0.0'
 ```
 
 # Build project
